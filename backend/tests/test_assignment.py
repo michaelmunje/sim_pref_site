@@ -73,7 +73,7 @@ def test_balance_across_methods_and_scenarios():
             scen[t.scenario_pk] += 1
     # 8 stars-vs-baseline keys, 960 trials -> 120 each; allow small deviation
     assert len(keys) == 8
-    assert max(keys.values()) - min(keys.values()) <= 0.1 * 120, keys
+    assert max(keys.values()) - min(keys.values()) <= 0.05 * 120, keys
     assert max(scen.values()) - min(scen.values()) <= 0.15 * 160, scen
 
 
@@ -81,3 +81,12 @@ def test_request_more_trials_than_possible_is_capped():
     plan = assign_trials(refs(n_scen=2), study_seed=0, ordinal=0, n_trials=50,
                          max_repeats_per_scenario=3)
     assert len(plan) == 6
+
+
+def test_exact_study_wide_balance_documented_in_readme():
+    keys, scen = Counter(), Counter()
+    for ordinal in range(60):
+        for t in assign_trials(refs(), study_seed=4, ordinal=ordinal, n_trials=12):
+            keys[frozenset((t.model_a, t.model_b))] += 1
+            scen[t.scenario_pk] += 1
+    assert set(keys.values()) == {90} and set(scen.values()) == {120}
