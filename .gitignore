@@ -1,0 +1,23 @@
+# secrets / local config
+.env
+*.env
+!.env.example
+# databases
+*.db
+*.db-wal
+*.db-shm
+data/
+# frontend
+node_modules/
+frontend/dist/
+# generated media / outputs (regenerate with scripts/make_demo_media.py)
+demo/media/
+*.mp4
+*.gif
+analysis_out/
+runs/
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/

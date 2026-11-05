@@ -1,0 +1,22 @@
+# docker compose up --build
+# Media: mount the directory holding preference_export/ (manifest + clips) read-only at /media-in
+# and import /media-in/.../manifest.json from the admin page. Set PREFSTUDY_ADMIN_TOKEN in .env.
+services:
+  app:
+    build: .
+    ports: ["8000:8000"]
+    env_file: [.env]
+    environment:
+      PREFSTUDY_DATABASE_URL: sqlite:////data/prefstudy.db
+      # For Postgres instead, uncomment the db service and use:
+      # PREFSTUDY_DATABASE_URL: postgresql+psycopg://prefstudy:prefstudy@db:5432/prefstudy
+    volumes:
+      - appdata:/data
+      - ${MEDIA_DIR:-./demo/media}:/media-in:ro
+  # db:
+  #   image: postgres:16
+  #   environment: {POSTGRES_USER: prefstudy, POSTGRES_PASSWORD: prefstudy, POSTGRES_DB: prefstudy}
+  #   volumes: [pgdata:/var/lib/postgresql/data]
+volumes:
+  appdata: {}
+  # pgdata: {}
