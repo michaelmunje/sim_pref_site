@@ -68,6 +68,17 @@ make dev                    # same thing
 - Frontend development with hot reload: run `./run_local.sh` in one shell and
   `cd frontend && npm run dev` (port 5173, proxies `/api` and `/media`) in another.
 
+**Pilot with real clips (2 questions):** `pilot/` holds 2 ETH/UCY scenarios x 2 clips rendered by the STARS
+benchmark (closed-loop STARS, ORCA and the real recording). Import it and create the study `pilot`:
+
+```bash
+./run_local.sh --no-demo &        # or ./run_local.sh to also load the synthetic demo
+python scripts/seed_pilot.py      # same DB as the server
+# open http://127.0.0.1:8000/study/pilot
+```
+
+Note: `pilot/manifest.json` names the model behind each clip, so this pilot is for testing the site only.
+
 **With Docker:**
 
 ```bash

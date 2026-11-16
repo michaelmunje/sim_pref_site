@@ -1,0 +1,104 @@
+{
+ "schema_version": "1.0",
+ "benchmark_run_id": "ethucy_2026-11-05_4981b49_pilot",
+ "created_utc": "2026-11-05T22:20:52Z",
+ "study_type": "factual",
+ "render": {
+  "width": 960,
+  "height": 720,
+  "fps": 12,
+  "trail_s": 2.0,
+  "show_goals": false,
+  "show_ids": false,
+  "background": "#ffffff",
+  "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+ },
+ "scenarios": [
+  {
+   "scenario_id": "eth-0377",
+   "dataset": "eth",
+   "recording": "seq_eth",
+   "start_frame": 377,
+   "start_time_s": 150.8,
+   "num_pedestrians": 3,
+   "horizon_s": 8.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last observed position in the continuous recording (oracle)",
+   "bounds_m": [
+    3.022095600763957,
+    1.0062170028686523,
+    16.132651885350544,
+    10.839134216308594
+   ],
+   "init_hash": "sha256:242c42a62cff4c623b8aade8bb560c22b343f89daa238b2f0bfa4c92005590d5",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_7776bb",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_7776bb.mp4",
+     "gif": "clips/c_7776bb.gif",
+     "duration_s": 8.0,
+     "fps": 12,
+     "init_hash": "sha256:242c42a62cff4c623b8aade8bb560c22b343f89daa238b2f0bfa4c92005590d5",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_78eda9",
+     "model": "stars_pooled",
+     "seed": 0,
+     "mp4": "clips/c_78eda9.mp4",
+     "gif": "clips/c_78eda9.gif",
+     "duration_s": 8.0,
+     "fps": 12,
+     "init_hash": "sha256:242c42a62cff4c623b8aade8bb560c22b343f89daa238b2f0bfa4c92005590d5",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ]
+  },
+  {
+   "scenario_id": "eth-1867",
+   "dataset": "eth",
+   "recording": "seq_eth",
+   "start_frame": 1867,
+   "start_time_s": 746.8,
+   "num_pedestrians": 3,
+   "horizon_s": 8.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last observed position in the continuous recording (oracle)",
+   "bounds_m": [
+    -7.016891956329346,
+    -5.218073129653931,
+    13.5996675491333,
+    10.244346499443054
+   ],
+   "init_hash": "sha256:fba9b1718216cb7d032bee9b50b58bce8e2f01e96730c17662f49957df52a9a2",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_718c77",
+     "model": "stars_pooled",
+     "seed": 0,
+     "mp4": "clips/c_718c77.mp4",
+     "gif": "clips/c_718c77.gif",
+     "duration_s": 8.0,
+     "fps": 12,
+     "init_hash": "sha256:fba9b1718216cb7d032bee9b50b58bce8e2f01e96730c17662f49957df52a9a2",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_16e729",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_16e729.mp4",
+     "gif": "clips/c_16e729.gif",
+     "duration_s": 8.0,
+     "fps": 12,
+     "init_hash": "sha256:fba9b1718216cb7d032bee9b50b58bce8e2f01e96730c17662f49957df52a9a2",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ]
+  }
+ ]
+}

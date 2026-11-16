@@ -22,3 +22,7 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 *.tsbuildinfo
+
+# real pilot media (2 questions) is committed on purpose
+!pilot/clips/*.mp4
+!pilot/clips/*.gif
