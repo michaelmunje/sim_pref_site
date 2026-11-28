@@ -32,6 +32,16 @@ Pearson, weighted by nothing) with delta_ade = ade(opponent) - ade(stars). Secon
 
     python analysis/analyze.py runs/export_demo-factual.csv --out analysis_out --bt \
         [--metrics-csv metrics.csv] [--boot 2000] [--seed 0]
+
+Table 4 of the paper (study_v1): participants, judgments, attention-check pass rate (attention scenarios are
+flagged in the manifest; a check is passed when the replay is chosen over the degraded clip; participants failing
+any check are excluded unless --keep-failed-attention), the pairwise win-rate matrix over Replay / SFM / ORCA /
+SocialVAE (iter.) / STREAM, Bradley-Terry scores anchored at Replay (= 0) with 95% participant-bootstrap CIs
+(2000 reps by default), and Spearman / Kendall correlations (with p-values) between each automated metric of
+--model-metrics and the BT score:
+
+    python analysis/analyze.py <export.csv | -> --table4-manifest study_v1/manifest.json \
+        --model-metrics study_v1/model_metrics.csv --out analysis_out/table4
 """
 from __future__ import annotations
 
@@ -306,6 +316,203 @@ def fig_ade(cells: pd.DataFrame, st: str, out: Path):
     plt.close(fig)
 
 
+
+# --------------------------------------------------------------------------- Table 4 (study_v1)
+# Display names of the study_v1 models (manifest model -> table label); Replay is the Bradley-Terry anchor.
+T4_MODELS = {"ground_truth": "Replay", "sfm": "SFM", "orca": "ORCA", "socialvae": "SocialVAE (iter.)",
+             "stars_stream_goal": "STREAM"}
+
+
+def attention_scenarios(manifest: str | Path) -> tuple[set[str], dict]:
+    """Attention-check scenario ids and, per scenario, the model of the replay (correct) clip."""
+    m = json.loads(Path(manifest).read_text())
+    ids = {s["scenario_id"] for s in m["scenarios"] if s.get("attention_check")}
+    return ids, {s: "ground_truth" for s in ids}
+
+
+def attention_report(df: pd.DataFrame, ids: set[str]) -> tuple[pd.DataFrame, dict]:
+    """Per participant: attention-check trials answered and passed (chose the replay clip over the degraded one)."""
+    a = df[(df["status"] == "completed") & df["scenario_id"].isin(ids)].copy()
+    chosen = np.where(a["choice"] == "A", a["model_a"], np.where(a["choice"] == "B", a["model_b"], ""))
+    a["passed"] = chosen == "ground_truth"
+    per = a.groupby("participant_id")["passed"].agg(["count", "sum"]).rename(columns={"count": "checks", "sum": "passed"})
+    per["all_passed"] = per["passed"] == per["checks"]
+    summ = {"attention_trials": int(len(a)), "attention_trial_pass_rate": float(a["passed"].mean()) if len(a) else float("nan"),
+            "participants_with_checks": int(len(per)),
+            "participant_pass_rate": float(per["all_passed"].mean()) if len(per) else float("nan")}
+    return per.reset_index(), summ
+
+
+def win_rate_matrix(df: pd.DataFrame, models: list[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Row-over-column preference (%) = (wins + 0.5 ties) / (wins + losses + ties); "neither" excluded. And the
+    number of judgments per cell."""
+    d = df[df["choice"].isin(["A", "B", "equal"])]
+    W = pd.DataFrame(0.0, index=models, columns=models)
+    N = pd.DataFrame(0, index=models, columns=models)
+    for a, b, c in zip(d["model_a"], d["model_b"], d["choice"]):
+        if a not in models or b not in models:
+            continue
+        N.loc[a, b] += 1
+        N.loc[b, a] += 1
+        if c == "A":
+            W.loc[a, b] += 1
+        elif c == "B":
+            W.loc[b, a] += 1
+        else:
+            W.loc[a, b] += 0.5
+            W.loc[b, a] += 0.5
+    with np.errstate(invalid="ignore", divide="ignore"):
+        R = 100 * W / N.replace(0, np.nan)
+    return R, N
+
+
+def bt_anchored(df: pd.DataFrame, B: int, rng, anchor: str = "ground_truth") -> pd.DataFrame:
+    """Bradley-Terry log-strengths relative to ``anchor`` (= 0), 95% participant-cluster bootstrap CIs."""
+    point = bradley_terry(df)
+    point = point - point.get(anchor, 0.0)
+    pids = df["participant_id"].unique()
+    groups = {p: g for p, g in df.groupby("participant_id")}
+    boots = []
+    for _ in range(B):
+        sample = rng.choice(pids, size=len(pids), replace=True)
+        b = bradley_terry(pd.concat([groups[p] for p in sample])).reindex(point.index)
+        boots.append(b - b.get(anchor, np.nan))
+    out = pd.DataFrame({"model": point.index, "bt_score": point.values})
+    if boots:
+        bm = pd.concat(boots, axis=1).values
+        out["ci_lo"] = np.nanpercentile(bm, 2.5, axis=1)
+        out["ci_hi"] = np.nanpercentile(bm, 97.5, axis=1)
+    return out
+
+
+def metric_correlations(bt: pd.DataFrame, model_metrics: pd.DataFrame) -> pd.DataFrame:
+    """Spearman rho and Kendall tau (with p-values) between each automated metric (one value per model, e.g. the
+    Table 3 rows) and the Bradley-Terry score, over the models present in both."""
+    from scipy import stats
+
+    m = model_metrics.set_index("model")
+    s = bt.set_index("model")["bt_score"]
+    rows = []
+    for metric in [c for c in m.columns if c not in ("label",)]:
+        common = [k for k in s.index if k in m.index and np.isfinite(m.loc[k, metric])]
+        if len(common) < 3:
+            rows.append({"metric": metric, "n_models": len(common), "spearman_rho": np.nan, "spearman_p": np.nan,
+                         "kendall_tau": np.nan, "kendall_p": np.nan})
+            continue
+        x, y = m.loc[common, metric].astype(float).values, s.loc[common].values
+        rho, rp = stats.spearmanr(x, y)
+        tau, tp = stats.kendalltau(x, y)
+        rows.append({"metric": metric, "n_models": len(common), "spearman_rho": rho, "spearman_p": rp,
+                     "kendall_tau": tau, "kendall_p": tp})
+    return pd.DataFrame(rows)
+
+
+def _f(x, fmt="{:.1f}"):
+    return "TBD" if x is None or (isinstance(x, float) and not np.isfinite(x)) else fmt.format(x)
+
+
+def table4(export: str | None, manifest: str, out: str, model_metrics: str | None = None, bt_boot: int = 2000,
+           seed: int = 0, exclude_failed: bool = True) -> str:
+    """Table 4 of the paper (preference study) as Markdown + booktabs LaTeX (``table4.md`` / ``table4.tex``) and CSVs.
+    Without an export (no labels yet), every numeric cell is TBD; the media counts are filled from the manifest."""
+    outd = Path(out)
+    outd.mkdir(parents=True, exist_ok=True)
+    man = json.loads(Path(manifest).read_text())
+    att_ids, _ = attention_scenarios(manifest)
+    main = [s for s in man["scenarios"] if not s.get("attention_check")]
+    count = lambda pred: sum(len(s["clips"]) for s in main if pred(s))
+    media = {"scenarios_ethucy": sum(s.get("source_set") == "ethucy" for s in main),
+             "scenarios_steps": sum(s.get("source_set") == "steps" for s in main),
+             "clips_ethucy": count(lambda s: s.get("source_set") == "ethucy"),
+             "clips_steps": count(lambda s: s.get("source_set") == "steps"),
+             "clip_duration_s": sorted({c["duration_s"] for s in man["scenarios"] for c in s["clips"]}),
+             "attention_scenarios": len(att_ids),
+             "attention_clips": sum(len(s["clips"]) for s in man["scenarios"] if s.get("attention_check"))}
+    models = list(T4_MODELS)
+    res = {"media": media, "participants": None, "judgments": None, "attention": {}, "excluded_participants": 0}
+    R = N = bt = cor = None
+    rng = np.random.default_rng(seed)
+    if export:
+        df = load(export)
+        df = df[df["status"] == "completed"]
+        per, res["attention"] = attention_report(df, att_ids)
+        per.to_csv(outd / "attention_by_participant.csv", index=False)
+        if exclude_failed and len(per):
+            bad = set(per.loc[~per["all_passed"], "participant_id"])
+            res["excluded_participants"] = len(bad)
+            df = df[~df["participant_id"].isin(bad)]
+        df = df[~df["scenario_id"].isin(att_ids)]
+        res["participants"], res["judgments"] = int(df["participant_id"].nunique()), int(len(df))
+        R, N = win_rate_matrix(df, models)
+        R.to_csv(outd / "win_rate_matrix.csv")
+        N.to_csv(outd / "win_rate_counts.csv")
+        bt = bt_anchored(df, bt_boot, rng)
+        bt.to_csv(outd / "bradley_terry_anchored.csv", index=False)
+        if model_metrics:
+            cor = metric_correlations(bt, pd.read_csv(model_metrics))
+            cor.to_csv(outd / "metric_bt_correlations.csv", index=False)
+    elif model_metrics:
+        mm = pd.read_csv(model_metrics)
+        cor = pd.DataFrame({"metric": [c for c in mm.columns if c not in ("model", "label")]})
+    lab = [T4_MODELS[m] for m in models]
+    md = ["**Study media and participation**", "", "| Item | Value |", "|---|---|",
+          f"| Scenarios (ETH/UCY / STEPS) | {media['scenarios_ethucy']} / {media['scenarios_steps']} |",
+          f"| Clips (ETH/UCY / STEPS) | {media['clips_ethucy']} / {media['clips_steps']} |",
+          f"| Clip duration (s) | {', '.join(f'{d:g}' for d in media['clip_duration_s'])} |",
+          f"| Attention-check scenarios / clips | {media['attention_scenarios']} / {media['attention_clips']} |",
+          f"| Participants (after attention exclusion) | {_f(res['participants'], '{:d}') if res['participants'] is not None else 'TBD'} |",
+          f"| Pairwise judgments (excl. attention checks) | {res['judgments'] if res['judgments'] is not None else 'TBD'} |",
+          f"| Attention-check pass rate, participants (%) | {_f(100 * res['attention'].get('participant_pass_rate', float('nan')))} |",
+          f"| Attention-check pass rate, trials (%) | {_f(100 * res['attention'].get('attention_trial_pass_rate', float('nan')))} |",
+          "", "**Pairwise win rate (%), row preferred over column (ties count half; 'neither' excluded)**", "",
+          "| | " + " | ".join(lab) + " |", "|---|" + "---|" * len(lab)]
+    for i, m in enumerate(models):
+        cells = ["–" if m == o else (_f(R.loc[m, o]) if R is not None else "TBD") for o in models]
+        md.append(f"| {lab[i]} | " + " | ".join(cells) + " |")
+    md += ["", "**Bradley–Terry score (log-strength, Replay = 0), 95% participant-bootstrap CI**", "",
+           "| Model | BT score | 95% CI |", "|---|---|---|"]
+    for m in models:
+        if bt is not None and m in set(bt.model):
+            r = bt.set_index("model").loc[m]
+            md.append(f"| {T4_MODELS[m]} | {r.bt_score:.2f} | [{r.get('ci_lo', np.nan):.2f}, {r.get('ci_hi', np.nan):.2f}] |")
+        else:
+            md.append(f"| {T4_MODELS[m]} | {'0 (anchor)' if m == 'ground_truth' else 'TBD'} | {'–' if m == 'ground_truth' else 'TBD'} |")
+    md += ["", "**Automated metric vs Bradley–Terry score (across models)**", "",
+           "| Metric | Spearman ρ | p | Kendall τ | p |", "|---|---|---|---|---|"]
+    for _, r in (cor if cor is not None else pd.DataFrame(columns=["metric"])).iterrows():
+        g = lambda k: _f(r.get(k, np.nan), "{:.2f}") if k in r else "TBD"
+        md.append(f"| {r['metric']} | {g('spearman_rho')} | {g('spearman_p')} | {g('kendall_tau')} | {g('kendall_p')} |")
+    text = "\n".join(md) + "\n"
+    (outd / "table4.md").write_text(text)
+    (outd / "table4.tex").write_text(_booktabs(text))
+    (outd / "table4.json").write_text(json.dumps(res, indent=1, default=float))
+    return text
+
+
+def _booktabs(md: str) -> str:
+    """Markdown tables of ``md`` -> booktabs tabulars (one per table, preceded by its bold caption line)."""
+    out, cap, rows = [], None, []
+    esc = lambda s: s.replace("%", r"\%").replace("&", r"\&").replace("_", r"\_").replace("–", "--").replace("ρ", r"$\rho$").replace("τ", r"$\tau$")
+
+    def flush():
+        if rows:
+            n = len(rows[0])
+            out.append(f"% {esc(cap or '')}\n\\begin{{tabular}}{{l{'r' * (n - 1)}}}\n\\toprule")
+            out.append(" & ".join(esc(c) for c in rows[0]) + r" \\" + "\n\\midrule")
+            out.extend(" & ".join(esc(c) for c in r) + r" \\" for r in rows[1:])
+            out.append("\\bottomrule\n\\end{tabular}\n")
+            rows.clear()
+    for line in md.splitlines():
+        if line.startswith("**"):
+            flush()
+            cap = line.strip("*")
+        elif line.startswith("|") and not set(line) <= set("|-: "):
+            rows.append([c.strip() for c in line.strip("|").split("|")])
+        elif not line.strip():
+            continue
+    flush()
+    return "\n".join(out)
+
 # --------------------------------------------------------------------------- main
 def run(export: str, out: str, boot: int = 2000, seed: int = 0, bt: bool = False,
         bt_boot: int = 200, metrics_csv: str | None = None, figures: bool = True) -> dict:
@@ -382,7 +589,15 @@ def main(argv=None):
     ap.add_argument("--bt-boot", type=int, default=200)
     ap.add_argument("--metrics-csv", help="scenario_id,model,ade[,study_type] for ADE correlation")
     ap.add_argument("--no-figures", action="store_true")
+    ap.add_argument("--table4-manifest", help="study_v1 manifest: write Table 4 (table4.md/.tex) instead of the "
+                    "default analysis; the export may be '-' (no labels yet: numeric cells TBD)")
+    ap.add_argument("--model-metrics", help="model,<metric>... (one row per model, e.g. study_v1/model_metrics.csv)")
+    ap.add_argument("--keep-failed-attention", action="store_true", help="Table 4: keep participants who failed a check")
     a = ap.parse_args(argv)
+    if a.table4_manifest:
+        print(table4(None if a.export == "-" else a.export, a.table4_manifest, a.out, a.model_metrics, a.bt_boot * 10,
+                     a.seed, not a.keep_failed_attention))
+        return 0
     res = run(a.export, a.out, a.boot, a.seed, a.bt, a.bt_boot, a.metrics_csv, not a.no_figures)
     cols = ["study_type", "stars_model", "opponent_model", "n", "win_rate", "loss_rate", "tie_rate",
             "neither_rate", "pref_score", "pref_score_ci_twoway_lo", "pref_score_ci_twoway_hi"]

@@ -112,3 +112,34 @@ def test_run_end_to_end_keeps_study_types_separate(tmp_path):
                  "stars_vs_opponent_by_dataset.csv", "ade_correlation.csv"):
         assert (tmp_path / "out" / name).is_file(), name
     assert "ade_correlation" in res
+
+
+def test_table4_with_and_without_labels(tmp_path):
+    import json
+    models = list(analyze.T4_MODELS)
+    sc = [{"scenario_id": f"s{i}", "source_set": "ethucy" if i < 3 else "steps", "attention_check": False,
+           "clips": [{"model": m, "duration_s": 10.0} for m in models]} for i in range(5)]
+    sc.append({"scenario_id": "ac0", "source_set": "ethucy", "attention_check": True,
+               "clips": [{"model": "ground_truth", "duration_s": 10.0}, {"model": "attention_cv", "duration_s": 10.0}]})
+    man = tmp_path / "m.json"
+    man.write_text(json.dumps({"scenarios": sc}))
+    rng = np.random.default_rng(0)
+    rows = []
+    for p in range(12):
+        rows.append(dict(study_type="factual", participant_id=f"p{p}", scenario_id="ac0", model_a="ground_truth",
+                         model_b="attention_cv", choice="B" if p == 0 else "A", status="completed"))
+        for s in sc[:5]:
+            a, b = rng.choice(models, 2, replace=False)
+            rows.append(dict(study_type="factual", participant_id=f"p{p}", scenario_id=s["scenario_id"], model_a=a,
+                             model_b=b, choice=rng.choice(["A", "B", "equal"]), status="completed"))
+    exp = tmp_path / "e.csv"
+    pd.DataFrame(rows).to_csv(exp, index=False)
+    mm = tmp_path / "mm.csv"
+    pd.DataFrame({"model": models, "ade_8s": [0, 1, 0.9, 1.2, 0.8]}).to_csv(mm, index=False)
+    text = analyze.table4(str(exp), str(man), str(tmp_path / "o"), str(mm), bt_boot=20)
+    res = json.loads((tmp_path / "o" / "table4.json").read_text())
+    assert res["participants"] == 11 and res["excluded_participants"] == 1
+    assert abs(res["attention"]["participant_pass_rate"] - 11 / 12) < 1e-9
+    assert "Replay | 0.00" in text and (tmp_path / "o" / "table4.tex").exists()
+    empty = analyze.table4(None, str(man), str(tmp_path / "o2"), str(mm))
+    assert "TBD" in empty and "| 3 / 2 |" in empty
