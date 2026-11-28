@@ -1,0 +1,2202 @@
+{
+ "schema_version": "1.0",
+ "benchmark_run_id": "paper_runs_2026-11-27/study_v1",
+ "created_utc": "2026-11-28T05:35:13Z",
+ "study_type": "factual",
+ "render": {
+  "width": 960,
+  "height": 720,
+  "fps": 12,
+  "trail_s": 2.0,
+  "show_goals": false,
+  "show_ids": false,
+  "background": "#ffffff",
+  "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+ },
+ "scenarios": [
+  {
+   "scenario_id": "eth-0367",
+   "dataset": "eth",
+   "recording": "seq_eth",
+   "start_frame": 367,
+   "start_time_s": 146.8,
+   "num_pedestrians": 3,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    3.008544524510702,
+    1.0062170028686523,
+    16.146202961603798,
+    10.859460830688477
+   ],
+   "init_hash": "sha256:e35e423f265cc514a0c18b13544b3d302843b951a96db3b496ee3ee0a310c86c",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_18c0c2d0",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_18c0c2d0.mp4",
+     "gif": "clips/c_18c0c2d0.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:e35e423f265cc514a0c18b13544b3d302843b951a96db3b496ee3ee0a310c86c",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_316937e1",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_316937e1.mp4",
+     "gif": "clips/c_316937e1.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:e35e423f265cc514a0c18b13544b3d302843b951a96db3b496ee3ee0a310c86c",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_1bbc0d4f",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_1bbc0d4f.mp4",
+     "gif": "clips/c_1bbc0d4f.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:e35e423f265cc514a0c18b13544b3d302843b951a96db3b496ee3ee0a310c86c",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_19188a78",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_19188a78.mp4",
+     "gif": "clips/c_19188a78.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:e35e423f265cc514a0c18b13544b3d302843b951a96db3b496ee3ee0a310c86c",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_7bab3c7b",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_7bab3c7b.mp4",
+     "gif": "clips/c_7bab3c7b.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:e35e423f265cc514a0c18b13544b3d302843b951a96db3b496ee3ee0a310c86c",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "hotel-0457",
+   "dataset": "hotel",
+   "recording": "seq_hotel",
+   "start_frame": 457,
+   "start_time_s": 182.8,
+   "num_pedestrians": 4,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -7.3222462336222325,
+    -11.363844871520996,
+    11.046507517496744,
+    2.4127204418182373
+   ],
+   "init_hash": "sha256:8f915ae1104c5b4a366de3ac15e913fd234237fa1e12be803d121e4481f2d627",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_6a5af72e",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_6a5af72e.mp4",
+     "gif": "clips/c_6a5af72e.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:8f915ae1104c5b4a366de3ac15e913fd234237fa1e12be803d121e4481f2d627",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_aad60ee6",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_aad60ee6.mp4",
+     "gif": "clips/c_aad60ee6.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:8f915ae1104c5b4a366de3ac15e913fd234237fa1e12be803d121e4481f2d627",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_95193764",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_95193764.mp4",
+     "gif": "clips/c_95193764.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:8f915ae1104c5b4a366de3ac15e913fd234237fa1e12be803d121e4481f2d627",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_410edd6a",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_410edd6a.mp4",
+     "gif": "clips/c_410edd6a.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:8f915ae1104c5b4a366de3ac15e913fd234237fa1e12be803d121e4481f2d627",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_993e42c6",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_993e42c6.mp4",
+     "gif": "clips/c_993e42c6.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:8f915ae1104c5b4a366de3ac15e913fd234237fa1e12be803d121e4481f2d627",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "univ-s001-0168",
+   "dataset": "univ",
+   "recording": "students001",
+   "start_frame": 168,
+   "start_time_s": 67.2,
+   "num_pedestrians": 30,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -6.088911081353823,
+    -6.08503532409668,
+    23.794326121608414,
+    16.327392578125
+   ],
+   "init_hash": "sha256:4357e45c8b6169f8ed186b75f807324f69380f197953e3cbb10a7ac8aa5efddd",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_4921af3d",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_4921af3d.mp4",
+     "gif": "clips/c_4921af3d.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:4357e45c8b6169f8ed186b75f807324f69380f197953e3cbb10a7ac8aa5efddd",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_9d146e40",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_9d146e40.mp4",
+     "gif": "clips/c_9d146e40.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:4357e45c8b6169f8ed186b75f807324f69380f197953e3cbb10a7ac8aa5efddd",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_987b4e4d",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_987b4e4d.mp4",
+     "gif": "clips/c_987b4e4d.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:4357e45c8b6169f8ed186b75f807324f69380f197953e3cbb10a7ac8aa5efddd",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_94ee2a5f",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_94ee2a5f.mp4",
+     "gif": "clips/c_94ee2a5f.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:4357e45c8b6169f8ed186b75f807324f69380f197953e3cbb10a7ac8aa5efddd",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_a79b3654",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_a79b3654.mp4",
+     "gif": "clips/c_a79b3654.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:4357e45c8b6169f8ed186b75f807324f69380f197953e3cbb10a7ac8aa5efddd",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "zara1-0068",
+   "dataset": "zara1",
+   "recording": "crowds_zara01",
+   "start_frame": 68,
+   "start_time_s": 27.2,
+   "num_pedestrians": 4,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    1.5792670249938965,
+    -0.5355235934257507,
+    18.849023818969727,
+    12.416794002056122
+   ],
+   "init_hash": "sha256:dd58d9f733176007c83f186839d84d3d4d35f0e5befeb67b2404a02f248e0687",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_30eac758",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_30eac758.mp4",
+     "gif": "clips/c_30eac758.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:dd58d9f733176007c83f186839d84d3d4d35f0e5befeb67b2404a02f248e0687",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_b54a3a01",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_b54a3a01.mp4",
+     "gif": "clips/c_b54a3a01.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:dd58d9f733176007c83f186839d84d3d4d35f0e5befeb67b2404a02f248e0687",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_bddc7b20",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_bddc7b20.mp4",
+     "gif": "clips/c_bddc7b20.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:dd58d9f733176007c83f186839d84d3d4d35f0e5befeb67b2404a02f248e0687",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_5255ae73",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_5255ae73.mp4",
+     "gif": "clips/c_5255ae73.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:dd58d9f733176007c83f186839d84d3d4d35f0e5befeb67b2404a02f248e0687",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_4bf62ef2",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_4bf62ef2.mp4",
+     "gif": "clips/c_4bf62ef2.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:dd58d9f733176007c83f186839d84d3d4d35f0e5befeb67b2404a02f248e0687",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "zara2-0638",
+   "dataset": "zara2",
+   "recording": "crowds_zara02",
+   "start_frame": 638,
+   "start_time_s": 255.2,
+   "num_pedestrians": 6,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -0.302773118019104,
+    -3.276870846748352,
+    18.390808939933777,
+    10.743315696716309
+   ],
+   "init_hash": "sha256:9ccee67c59a65c00fc220795871bd7c59b8800200fdbcffaeb3bed60122698f2",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_38bcba6c",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_38bcba6c.mp4",
+     "gif": "clips/c_38bcba6c.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:9ccee67c59a65c00fc220795871bd7c59b8800200fdbcffaeb3bed60122698f2",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_6faa0091",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_6faa0091.mp4",
+     "gif": "clips/c_6faa0091.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:9ccee67c59a65c00fc220795871bd7c59b8800200fdbcffaeb3bed60122698f2",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_17c9f134",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_17c9f134.mp4",
+     "gif": "clips/c_17c9f134.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:9ccee67c59a65c00fc220795871bd7c59b8800200fdbcffaeb3bed60122698f2",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_ad16dcd0",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_ad16dcd0.mp4",
+     "gif": "clips/c_ad16dcd0.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:9ccee67c59a65c00fc220795871bd7c59b8800200fdbcffaeb3bed60122698f2",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_c505157d",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_c505157d.mp4",
+     "gif": "clips/c_c505157d.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:9ccee67c59a65c00fc220795871bd7c59b8800200fdbcffaeb3bed60122698f2",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "univ-s001-0308",
+   "dataset": "univ",
+   "recording": "students001",
+   "start_frame": 308,
+   "start_time_s": 123.2,
+   "num_pedestrians": 27,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -3.68537967155377,
+    -0.9976288080215454,
+    19.912391814092793,
+    16.70069980621338
+   ],
+   "init_hash": "sha256:45bb9c5fb77c47414776c6310861b250135d83f062385acb177c42048ee34e54",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_96ab0330",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_96ab0330.mp4",
+     "gif": "clips/c_96ab0330.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:45bb9c5fb77c47414776c6310861b250135d83f062385acb177c42048ee34e54",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_8e53412d",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_8e53412d.mp4",
+     "gif": "clips/c_8e53412d.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:45bb9c5fb77c47414776c6310861b250135d83f062385acb177c42048ee34e54",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_2df8e5d6",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_2df8e5d6.mp4",
+     "gif": "clips/c_2df8e5d6.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:45bb9c5fb77c47414776c6310861b250135d83f062385acb177c42048ee34e54",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_4fbfa269",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_4fbfa269.mp4",
+     "gif": "clips/c_4fbfa269.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:45bb9c5fb77c47414776c6310861b250135d83f062385acb177c42048ee34e54",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_38edf143",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_38edf143.mp4",
+     "gif": "clips/c_38edf143.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:45bb9c5fb77c47414776c6310861b250135d83f062385acb177c42048ee34e54",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "zara1-0518",
+   "dataset": "zara1",
+   "recording": "crowds_zara01",
+   "start_frame": 518,
+   "start_time_s": 207.2,
+   "num_pedestrians": 5,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -3.232833504676819,
+    -1.7766589969396591,
+    15.032505989074707,
+    11.922345623373985
+   ],
+   "init_hash": "sha256:d146e4b1e87628b6edb6553df98a28d0ff1b7328ce4cd268b05042b259942cce",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_998291b0",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_998291b0.mp4",
+     "gif": "clips/c_998291b0.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:d146e4b1e87628b6edb6553df98a28d0ff1b7328ce4cd268b05042b259942cce",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_b2466ed5",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_b2466ed5.mp4",
+     "gif": "clips/c_b2466ed5.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:d146e4b1e87628b6edb6553df98a28d0ff1b7328ce4cd268b05042b259942cce",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_fa04c4f8",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_fa04c4f8.mp4",
+     "gif": "clips/c_fa04c4f8.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:d146e4b1e87628b6edb6553df98a28d0ff1b7328ce4cd268b05042b259942cce",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_e2b01af7",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_e2b01af7.mp4",
+     "gif": "clips/c_e2b01af7.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:d146e4b1e87628b6edb6553df98a28d0ff1b7328ce4cd268b05042b259942cce",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_4584f788",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_4584f788.mp4",
+     "gif": "clips/c_4584f788.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:d146e4b1e87628b6edb6553df98a28d0ff1b7328ce4cd268b05042b259942cce",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "zara2-0408",
+   "dataset": "zara2",
+   "recording": "crowds_zara02",
+   "start_frame": 408,
+   "start_time_s": 163.2,
+   "num_pedestrians": 4,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -6.179219047228495,
+    -6.0914812088012695,
+    21.48809484640757,
+    14.659004211425781
+   ],
+   "init_hash": "sha256:503b33152ee1fa7dd6c693baef456af429c586e57ed72c62399cac2dccb32d56",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_0bf48d5c",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_0bf48d5c.mp4",
+     "gif": "clips/c_0bf48d5c.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:503b33152ee1fa7dd6c693baef456af429c586e57ed72c62399cac2dccb32d56",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_1dbbbc8e",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_1dbbbc8e.mp4",
+     "gif": "clips/c_1dbbbc8e.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:503b33152ee1fa7dd6c693baef456af429c586e57ed72c62399cac2dccb32d56",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_bdcd6cfe",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_bdcd6cfe.mp4",
+     "gif": "clips/c_bdcd6cfe.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:503b33152ee1fa7dd6c693baef456af429c586e57ed72c62399cac2dccb32d56",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_964c635c",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_964c635c.mp4",
+     "gif": "clips/c_964c635c.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:503b33152ee1fa7dd6c693baef456af429c586e57ed72c62399cac2dccb32d56",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_22a20e00",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_22a20e00.mp4",
+     "gif": "clips/c_22a20e00.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:503b33152ee1fa7dd6c693baef456af429c586e57ed72c62399cac2dccb32d56",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "zara2-0868",
+   "dataset": "zara2",
+   "recording": "crowds_zara02",
+   "start_frame": 868,
+   "start_time_s": 347.2,
+   "num_pedestrians": 5,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    6.605279922485352,
+    0.8515616655349731,
+    18.64752197265625,
+    9.883243203163147
+   ],
+   "init_hash": "sha256:fa51681edc254f1f7d26e754ea5c67fa8f111177bb6a03ded4757bd716c45068",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_39835a00",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_39835a00.mp4",
+     "gif": "clips/c_39835a00.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:fa51681edc254f1f7d26e754ea5c67fa8f111177bb6a03ded4757bd716c45068",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_1d3ab054",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_1d3ab054.mp4",
+     "gif": "clips/c_1d3ab054.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:fa51681edc254f1f7d26e754ea5c67fa8f111177bb6a03ded4757bd716c45068",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_8fdfadf1",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_8fdfadf1.mp4",
+     "gif": "clips/c_8fdfadf1.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:fa51681edc254f1f7d26e754ea5c67fa8f111177bb6a03ded4757bd716c45068",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_8e043736",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_8e043736.mp4",
+     "gif": "clips/c_8e043736.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:fa51681edc254f1f7d26e754ea5c67fa8f111177bb6a03ded4757bd716c45068",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_74b1dc01",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_74b1dc01.mp4",
+     "gif": "clips/c_74b1dc01.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:fa51681edc254f1f7d26e754ea5c67fa8f111177bb6a03ded4757bd716c45068",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "univ-s001-0038",
+   "dataset": "univ",
+   "recording": "students001",
+   "start_frame": 38,
+   "start_time_s": 15.2,
+   "num_pedestrians": 28,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -4.484276294708252,
+    -2.2588630616664886,
+    20.71208953857422,
+    16.638411313295364
+   ],
+   "init_hash": "sha256:94e6cfdf6f0d2770f5141346edde8352888fdf8007835f8c5e1cdf29dea88673",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_f174351a",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_f174351a.mp4",
+     "gif": "clips/c_f174351a.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:94e6cfdf6f0d2770f5141346edde8352888fdf8007835f8c5e1cdf29dea88673",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_5e090502",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_5e090502.mp4",
+     "gif": "clips/c_5e090502.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:94e6cfdf6f0d2770f5141346edde8352888fdf8007835f8c5e1cdf29dea88673",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_39d61c11",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_39d61c11.mp4",
+     "gif": "clips/c_39d61c11.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:94e6cfdf6f0d2770f5141346edde8352888fdf8007835f8c5e1cdf29dea88673",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_a9980303",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_a9980303.mp4",
+     "gif": "clips/c_a9980303.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:94e6cfdf6f0d2770f5141346edde8352888fdf8007835f8c5e1cdf29dea88673",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_6994a966",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_6994a966.mp4",
+     "gif": "clips/c_6994a966.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:94e6cfdf6f0d2770f5141346edde8352888fdf8007835f8c5e1cdf29dea88673",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "zara2-0818",
+   "dataset": "zara2",
+   "recording": "crowds_zara02",
+   "start_frame": 818,
+   "start_time_s": 327.2,
+   "num_pedestrians": 4,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    6.031048218409221,
+    -0.20179617404937744,
+    14.893675406773884,
+    6.445174217224121
+   ],
+   "init_hash": "sha256:130b513ef7363cb3675f94472cb1db35c11c9de6aa784b96784804748aae62e9",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_d87aa6a5",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_d87aa6a5.mp4",
+     "gif": "clips/c_d87aa6a5.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:130b513ef7363cb3675f94472cb1db35c11c9de6aa784b96784804748aae62e9",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_fad61e27",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_fad61e27.mp4",
+     "gif": "clips/c_fad61e27.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:130b513ef7363cb3675f94472cb1db35c11c9de6aa784b96784804748aae62e9",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_be06a739",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_be06a739.mp4",
+     "gif": "clips/c_be06a739.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:130b513ef7363cb3675f94472cb1db35c11c9de6aa784b96784804748aae62e9",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_64263989",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_64263989.mp4",
+     "gif": "clips/c_64263989.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:130b513ef7363cb3675f94472cb1db35c11c9de6aa784b96784804748aae62e9",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_001f7c06",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_001f7c06.mp4",
+     "gif": "clips/c_001f7c06.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:130b513ef7363cb3675f94472cb1db35c11c9de6aa784b96784804748aae62e9",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "univ-s001-0238",
+   "dataset": "univ",
+   "recording": "students001",
+   "start_frame": 238,
+   "start_time_s": 95.2,
+   "num_pedestrians": 27,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -3.417617082595825,
+    -1.2448590397834778,
+    19.076441287994385,
+    15.62568473815918
+   ],
+   "init_hash": "sha256:02e85120d3eec350733c8bd2bf2a5e39cf99f2f5347b65bd19f3712521dd4a06",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_426743f9",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_426743f9.mp4",
+     "gif": "clips/c_426743f9.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:02e85120d3eec350733c8bd2bf2a5e39cf99f2f5347b65bd19f3712521dd4a06",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_84947607",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_84947607.mp4",
+     "gif": "clips/c_84947607.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:02e85120d3eec350733c8bd2bf2a5e39cf99f2f5347b65bd19f3712521dd4a06",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_3d6969df",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_3d6969df.mp4",
+     "gif": "clips/c_3d6969df.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:02e85120d3eec350733c8bd2bf2a5e39cf99f2f5347b65bd19f3712521dd4a06",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_a72c65de",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_a72c65de.mp4",
+     "gif": "clips/c_a72c65de.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:02e85120d3eec350733c8bd2bf2a5e39cf99f2f5347b65bd19f3712521dd4a06",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_bc387808",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_bc387808.mp4",
+     "gif": "clips/c_bc387808.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:02e85120d3eec350733c8bd2bf2a5e39cf99f2f5347b65bd19f3712521dd4a06",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "zara2-0478",
+   "dataset": "zara2",
+   "recording": "crowds_zara02",
+   "start_frame": 478,
+   "start_time_s": 191.2,
+   "num_pedestrians": 6,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    4.994994044303894,
+    -2.3684512972831726,
+    22.58521568775177,
+    10.824214935302734
+   ],
+   "init_hash": "sha256:87f35c6e71a8fabcf96a1e2249f6449627ae8f213e3c01a71722f6c776a403e0",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_201214fe",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_201214fe.mp4",
+     "gif": "clips/c_201214fe.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:87f35c6e71a8fabcf96a1e2249f6449627ae8f213e3c01a71722f6c776a403e0",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_0ceada45",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_0ceada45.mp4",
+     "gif": "clips/c_0ceada45.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:87f35c6e71a8fabcf96a1e2249f6449627ae8f213e3c01a71722f6c776a403e0",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_c77d9543",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_c77d9543.mp4",
+     "gif": "clips/c_c77d9543.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:87f35c6e71a8fabcf96a1e2249f6449627ae8f213e3c01a71722f6c776a403e0",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_2cb23cd2",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_2cb23cd2.mp4",
+     "gif": "clips/c_2cb23cd2.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:87f35c6e71a8fabcf96a1e2249f6449627ae8f213e3c01a71722f6c776a403e0",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_a9eb35bc",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_a9eb35bc.mp4",
+     "gif": "clips/c_a9eb35bc.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:87f35c6e71a8fabcf96a1e2249f6449627ae8f213e3c01a71722f6c776a403e0",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "zara2-0708",
+   "dataset": "zara2",
+   "recording": "crowds_zara02",
+   "start_frame": 708,
+   "start_time_s": 283.2,
+   "num_pedestrians": 6,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -2.4715833365917206,
+    -1.3281012661755085,
+    12.675176620483398,
+    10.03196870163083
+   ],
+   "init_hash": "sha256:28728d3838987b45afca4da16e80a351ff3f10dfa5ffce3bd60d80367cc1aedd",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_dab6acf7",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_dab6acf7.mp4",
+     "gif": "clips/c_dab6acf7.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:28728d3838987b45afca4da16e80a351ff3f10dfa5ffce3bd60d80367cc1aedd",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_89fbb0a8",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_89fbb0a8.mp4",
+     "gif": "clips/c_89fbb0a8.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:28728d3838987b45afca4da16e80a351ff3f10dfa5ffce3bd60d80367cc1aedd",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_a1859614",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_a1859614.mp4",
+     "gif": "clips/c_a1859614.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:28728d3838987b45afca4da16e80a351ff3f10dfa5ffce3bd60d80367cc1aedd",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_cf330808",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_cf330808.mp4",
+     "gif": "clips/c_cf330808.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:28728d3838987b45afca4da16e80a351ff3f10dfa5ffce3bd60d80367cc1aedd",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_eaef6463",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_eaef6463.mp4",
+     "gif": "clips/c_eaef6463.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:28728d3838987b45afca4da16e80a351ff3f10dfa5ffce3bd60d80367cc1aedd",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "univ-s003-0148",
+   "dataset": "univ",
+   "recording": "students003",
+   "start_frame": 148,
+   "start_time_s": 59.2,
+   "num_pedestrians": 14,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -3.4483513832092285,
+    -2.3876974480226636,
+    17.510294914245605,
+    13.331287275068462
+   ],
+   "init_hash": "sha256:5cd48d8209f3e94338684a8c94528ea6cb99c80d0e7182a56857650b6b51f5ae",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_6a86dd51",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_6a86dd51.mp4",
+     "gif": "clips/c_6a86dd51.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:5cd48d8209f3e94338684a8c94528ea6cb99c80d0e7182a56857650b6b51f5ae",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_bb32c10e",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_bb32c10e.mp4",
+     "gif": "clips/c_bb32c10e.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:5cd48d8209f3e94338684a8c94528ea6cb99c80d0e7182a56857650b6b51f5ae",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_b2ef3d8d",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_b2ef3d8d.mp4",
+     "gif": "clips/c_b2ef3d8d.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:5cd48d8209f3e94338684a8c94528ea6cb99c80d0e7182a56857650b6b51f5ae",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_12cd71ef",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_12cd71ef.mp4",
+     "gif": "clips/c_12cd71ef.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:5cd48d8209f3e94338684a8c94528ea6cb99c80d0e7182a56857650b6b51f5ae",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_7ca669d0",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_7ca669d0.mp4",
+     "gif": "clips/c_7ca669d0.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:5cd48d8209f3e94338684a8c94528ea6cb99c80d0e7182a56857650b6b51f5ae",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "univ-s001-0388",
+   "dataset": "univ",
+   "recording": "students001",
+   "start_frame": 388,
+   "start_time_s": 155.2,
+   "num_pedestrians": 23,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -2.2444992860158273,
+    -3.3425909280776978,
+    23.430131991704304,
+    15.913382530212402
+   ],
+   "init_hash": "sha256:30323013eb3e411faeadd7eb3be7774d98b577fecf854379ed775df1ef48771f",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_1861e94d",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_1861e94d.mp4",
+     "gif": "clips/c_1861e94d.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:30323013eb3e411faeadd7eb3be7774d98b577fecf854379ed775df1ef48771f",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_ce1675de",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_ce1675de.mp4",
+     "gif": "clips/c_ce1675de.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:30323013eb3e411faeadd7eb3be7774d98b577fecf854379ed775df1ef48771f",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_188829d7",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_188829d7.mp4",
+     "gif": "clips/c_188829d7.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:30323013eb3e411faeadd7eb3be7774d98b577fecf854379ed775df1ef48771f",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_23af3791",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_23af3791.mp4",
+     "gif": "clips/c_23af3791.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:30323013eb3e411faeadd7eb3be7774d98b577fecf854379ed775df1ef48771f",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_cd4d615e",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_cd4d615e.mp4",
+     "gif": "clips/c_cd4d615e.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:30323013eb3e411faeadd7eb3be7774d98b577fecf854379ed775df1ef48771f",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "zara2-0938",
+   "dataset": "zara2",
+   "recording": "crowds_zara02",
+   "start_frame": 938,
+   "start_time_s": 375.2,
+   "num_pedestrians": 9,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -3.050475597381592,
+    -3.651476204395294,
+    20.57900047302246,
+    14.070630848407745
+   ],
+   "init_hash": "sha256:e48f05b66b3f0e5ba8ff9b832ba0cbcd54ffafe4c090f8e5c53ddb87d52c4ce3",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_4b784d56",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_4b784d56.mp4",
+     "gif": "clips/c_4b784d56.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:e48f05b66b3f0e5ba8ff9b832ba0cbcd54ffafe4c090f8e5c53ddb87d52c4ce3",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_a7f3fd09",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_a7f3fd09.mp4",
+     "gif": "clips/c_a7f3fd09.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:e48f05b66b3f0e5ba8ff9b832ba0cbcd54ffafe4c090f8e5c53ddb87d52c4ce3",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_89771ad2",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_89771ad2.mp4",
+     "gif": "clips/c_89771ad2.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:e48f05b66b3f0e5ba8ff9b832ba0cbcd54ffafe4c090f8e5c53ddb87d52c4ce3",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_708def11",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_708def11.mp4",
+     "gif": "clips/c_708def11.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:e48f05b66b3f0e5ba8ff9b832ba0cbcd54ffafe4c090f8e5c53ddb87d52c4ce3",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_a2ee3337",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_a2ee3337.mp4",
+     "gif": "clips/c_a2ee3337.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:e48f05b66b3f0e5ba8ff9b832ba0cbcd54ffafe4c090f8e5c53ddb87d52c4ce3",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "zara2-0228",
+   "dataset": "zara2",
+   "recording": "crowds_zara02",
+   "start_frame": 228,
+   "start_time_s": 91.2,
+   "num_pedestrians": 4,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -3.0014889240264893,
+    -2.219666451215744,
+    18.565439224243164,
+    13.955529659986496
+   ],
+   "init_hash": "sha256:10580a945e3c82cdc25db3fd89a0a7c20b6dc7c95d5e679d0ea39c905a4fd4db",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_2cbe7fa7",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_2cbe7fa7.mp4",
+     "gif": "clips/c_2cbe7fa7.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:10580a945e3c82cdc25db3fd89a0a7c20b6dc7c95d5e679d0ea39c905a4fd4db",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_3780a048",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_3780a048.mp4",
+     "gif": "clips/c_3780a048.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:10580a945e3c82cdc25db3fd89a0a7c20b6dc7c95d5e679d0ea39c905a4fd4db",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_e9a72484",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_e9a72484.mp4",
+     "gif": "clips/c_e9a72484.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:10580a945e3c82cdc25db3fd89a0a7c20b6dc7c95d5e679d0ea39c905a4fd4db",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_9d418b8d",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_9d418b8d.mp4",
+     "gif": "clips/c_9d418b8d.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:10580a945e3c82cdc25db3fd89a0a7c20b6dc7c95d5e679d0ea39c905a4fd4db",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_2dfaa404",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_2dfaa404.mp4",
+     "gif": "clips/c_2dfaa404.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:10580a945e3c82cdc25db3fd89a0a7c20b6dc7c95d5e679d0ea39c905a4fd4db",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "hotel-0467-ac",
+   "dataset": "hotel",
+   "recording": "seq_hotel",
+   "start_frame": 467,
+   "start_time_s": 186.8,
+   "num_pedestrians": 4,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -8.00067768494288,
+    -11.363844871520996,
+    11.489779690901438,
+    3.2539981603622437
+   ],
+   "init_hash": "sha256:864c207f4ee4df3533e558b160ec4d1fe9b8dd6cbfbce309ac11eabf05d3488f",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_33ddc9ea",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_33ddc9ea.mp4",
+     "gif": "clips/c_33ddc9ea.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:864c207f4ee4df3533e558b160ec4d1fe9b8dd6cbfbce309ac11eabf05d3488f",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_2d333b93",
+     "model": "attention_cv",
+     "seed": 0,
+     "mp4": "clips/c_2d333b93.mp4",
+     "gif": "clips/c_2d333b93.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:864c207f4ee4df3533e558b160ec4d1fe9b8dd6cbfbce309ac11eabf05d3488f",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370",
+     "attention_check": true,
+     "degradation": "constant velocity, no interaction (agents overlap)"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": true
+  },
+  {
+   "scenario_id": "univ-s003-0028-ac",
+   "dataset": "univ",
+   "recording": "students003",
+   "start_frame": 28,
+   "start_time_s": 11.2,
+   "num_pedestrians": 18,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -8.358779430389404,
+    -11.492977142333984,
+    26.652828693389893,
+    14.765728950500488
+   ],
+   "init_hash": "sha256:520ce1e01ce3402d97bf2e72fc4f9778daea300fd135e57660652f4a817739c1",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_ac47a0e4",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_ac47a0e4.mp4",
+     "gif": "clips/c_ac47a0e4.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:520ce1e01ce3402d97bf2e72fc4f9778daea300fd135e57660652f4a817739c1",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_58ee442a",
+     "model": "attention_cv",
+     "seed": 0,
+     "mp4": "clips/c_58ee442a.mp4",
+     "gif": "clips/c_58ee442a.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:520ce1e01ce3402d97bf2e72fc4f9778daea300fd135e57660652f4a817739c1",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370",
+     "attention_check": true,
+     "degradation": "constant velocity, no interaction (agents overlap)"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": true
+  },
+  {
+   "scenario_id": "zara2-0548-ac",
+   "dataset": "zara2",
+   "recording": "crowds_zara02",
+   "start_frame": 548,
+   "start_time_s": 219.2,
+   "num_pedestrians": 6,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -3.33964467048645,
+    -1.6540139615535736,
+    15.10433292388916,
+    12.178969234228134
+   ],
+   "init_hash": "sha256:aeae6c4164048ba64462bfb429dc6297e07cf16b2e3c330ff49373d8f933fedd",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_97c4f611",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_97c4f611.mp4",
+     "gif": "clips/c_97c4f611.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:aeae6c4164048ba64462bfb429dc6297e07cf16b2e3c330ff49373d8f933fedd",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_32eb5ece",
+     "model": "attention_cv",
+     "seed": 0,
+     "mp4": "clips/c_32eb5ece.mp4",
+     "gif": "clips/c_32eb5ece.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:aeae6c4164048ba64462bfb429dc6297e07cf16b2e3c330ff49373d8f933fedd",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370",
+     "attention_check": true,
+     "degradation": "constant velocity, no interaction (agents overlap)"
+    }
+   ],
+   "source_set": "ethucy",
+   "attention_check": true
+  },
+  {
+   "scenario_id": "steps-20260819_1200-1180",
+   "dataset": "steps",
+   "recording": "atrium_20260819_120001",
+   "start_frame": 1180,
+   "start_time_s": 472.0,
+   "num_pedestrians": 4,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -6.650731255610783,
+    -1.3435863852500907,
+    11.4279601474603,
+    12.215432167053223
+   ],
+   "init_hash": "sha256:dc1f1692dd76be5a72dd6a9a0f4b9e92dd9bf978135e0579ba06cd24eff50159",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_5a8cfa88",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_5a8cfa88.mp4",
+     "gif": "clips/c_5a8cfa88.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:dc1f1692dd76be5a72dd6a9a0f4b9e92dd9bf978135e0579ba06cd24eff50159",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_053a8aff",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_053a8aff.mp4",
+     "gif": "clips/c_053a8aff.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:dc1f1692dd76be5a72dd6a9a0f4b9e92dd9bf978135e0579ba06cd24eff50159",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_fd6952fc",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_fd6952fc.mp4",
+     "gif": "clips/c_fd6952fc.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:dc1f1692dd76be5a72dd6a9a0f4b9e92dd9bf978135e0579ba06cd24eff50159",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_8128aeb0",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_8128aeb0.mp4",
+     "gif": "clips/c_8128aeb0.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:dc1f1692dd76be5a72dd6a9a0f4b9e92dd9bf978135e0579ba06cd24eff50159",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_57e27550",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_57e27550.mp4",
+     "gif": "clips/c_57e27550.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:dc1f1692dd76be5a72dd6a9a0f4b9e92dd9bf978135e0579ba06cd24eff50159",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "steps",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "steps-20260819_1330-1190",
+   "dataset": "steps",
+   "recording": "atrium_20260819_133001",
+   "start_frame": 1190,
+   "start_time_s": 476.0,
+   "num_pedestrians": 6,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -11.75215995311737,
+    -2.80179625749588,
+    18.953076243400574,
+    20.227130889892578
+   ],
+   "init_hash": "sha256:a5254533ab84a6525ace132b73b34f3ab7efa75ec746ea3da8be8814c8cc1d9b",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_29d31f74",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_29d31f74.mp4",
+     "gif": "clips/c_29d31f74.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:a5254533ab84a6525ace132b73b34f3ab7efa75ec746ea3da8be8814c8cc1d9b",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_db71195a",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_db71195a.mp4",
+     "gif": "clips/c_db71195a.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:a5254533ab84a6525ace132b73b34f3ab7efa75ec746ea3da8be8814c8cc1d9b",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_26840170",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_26840170.mp4",
+     "gif": "clips/c_26840170.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:a5254533ab84a6525ace132b73b34f3ab7efa75ec746ea3da8be8814c8cc1d9b",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_189c24be",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_189c24be.mp4",
+     "gif": "clips/c_189c24be.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:a5254533ab84a6525ace132b73b34f3ab7efa75ec746ea3da8be8814c8cc1d9b",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_3b03f255",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_3b03f255.mp4",
+     "gif": "clips/c_3b03f255.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:a5254533ab84a6525ace132b73b34f3ab7efa75ec746ea3da8be8814c8cc1d9b",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "steps",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "steps-20260820_1115-1440",
+   "dataset": "steps",
+   "recording": "atrium_20260820_111501",
+   "start_frame": 1440,
+   "start_time_s": 576.0,
+   "num_pedestrians": 5,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -0.9552780389785767,
+    -6.174982115626335,
+    28.54991340637207,
+    15.95391146838665
+   ],
+   "init_hash": "sha256:2333f1f366ff668874941654505fa06df45d783c49af9940073f826e21e0bc8e",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_906c76f3",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_906c76f3.mp4",
+     "gif": "clips/c_906c76f3.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:2333f1f366ff668874941654505fa06df45d783c49af9940073f826e21e0bc8e",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_6242a491",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_6242a491.mp4",
+     "gif": "clips/c_6242a491.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:2333f1f366ff668874941654505fa06df45d783c49af9940073f826e21e0bc8e",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_5b5c6e48",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_5b5c6e48.mp4",
+     "gif": "clips/c_5b5c6e48.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:2333f1f366ff668874941654505fa06df45d783c49af9940073f826e21e0bc8e",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_5333e772",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_5333e772.mp4",
+     "gif": "clips/c_5333e772.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:2333f1f366ff668874941654505fa06df45d783c49af9940073f826e21e0bc8e",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_f7f8470b",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_f7f8470b.mp4",
+     "gif": "clips/c_f7f8470b.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:2333f1f366ff668874941654505fa06df45d783c49af9940073f826e21e0bc8e",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "steps",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "steps-20260820_1545-0340",
+   "dataset": "steps",
+   "recording": "atrium_20260820_154501",
+   "start_frame": 340,
+   "start_time_s": 136.0,
+   "num_pedestrians": 15,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -6.005818764368692,
+    0.8204245567321777,
+    12.711603085199991,
+    14.858490943908691
+   ],
+   "init_hash": "sha256:8381bc9c47cf97b26feacbf55385c415e7cbe4f134a9344c52531c5b41f25eb7",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_5be8a8b2",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_5be8a8b2.mp4",
+     "gif": "clips/c_5be8a8b2.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:8381bc9c47cf97b26feacbf55385c415e7cbe4f134a9344c52531c5b41f25eb7",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_b7404b34",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_b7404b34.mp4",
+     "gif": "clips/c_b7404b34.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:8381bc9c47cf97b26feacbf55385c415e7cbe4f134a9344c52531c5b41f25eb7",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_9edb8a97",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_9edb8a97.mp4",
+     "gif": "clips/c_9edb8a97.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:8381bc9c47cf97b26feacbf55385c415e7cbe4f134a9344c52531c5b41f25eb7",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_39fdad50",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_39fdad50.mp4",
+     "gif": "clips/c_39fdad50.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:8381bc9c47cf97b26feacbf55385c415e7cbe4f134a9344c52531c5b41f25eb7",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_38c1f0f7",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_38c1f0f7.mp4",
+     "gif": "clips/c_38c1f0f7.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:8381bc9c47cf97b26feacbf55385c415e7cbe4f134a9344c52531c5b41f25eb7",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "steps",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "steps-20260821_1715-0240",
+   "dataset": "steps",
+   "recording": "atrium_20260821_171501",
+   "start_frame": 240,
+   "start_time_s": 96.0,
+   "num_pedestrians": 3,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -3.1142741839090977,
+    6.343149185180664,
+    6.21839157740275,
+    13.34264850616455
+   ],
+   "init_hash": "sha256:c2c044b5118a829d1c39b0c3aa2537a08c57a776b0fa44e883e959485685b8c4",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_5d2f165f",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_5d2f165f.mp4",
+     "gif": "clips/c_5d2f165f.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:c2c044b5118a829d1c39b0c3aa2537a08c57a776b0fa44e883e959485685b8c4",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_06501e39",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_06501e39.mp4",
+     "gif": "clips/c_06501e39.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:c2c044b5118a829d1c39b0c3aa2537a08c57a776b0fa44e883e959485685b8c4",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_7373cd9b",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_7373cd9b.mp4",
+     "gif": "clips/c_7373cd9b.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:c2c044b5118a829d1c39b0c3aa2537a08c57a776b0fa44e883e959485685b8c4",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_71703c46",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_71703c46.mp4",
+     "gif": "clips/c_71703c46.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:c2c044b5118a829d1c39b0c3aa2537a08c57a776b0fa44e883e959485685b8c4",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_d6741010",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_d6741010.mp4",
+     "gif": "clips/c_d6741010.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:c2c044b5118a829d1c39b0c3aa2537a08c57a776b0fa44e883e959485685b8c4",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "steps",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "steps-20260825_0945-1190",
+   "dataset": "steps",
+   "recording": "atrium_20260825_094501",
+   "start_frame": 1190,
+   "start_time_s": 476.0,
+   "num_pedestrians": 15,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -5.991028795639673,
+    -2.1459415704011917,
+    13.37761570016543,
+    12.380541801452637
+   ],
+   "init_hash": "sha256:51035bb7e360c42afafb0773b5cb59cd80906d50189517be2180f056660edb28",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_f2d033cb",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_f2d033cb.mp4",
+     "gif": "clips/c_f2d033cb.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:51035bb7e360c42afafb0773b5cb59cd80906d50189517be2180f056660edb28",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_b4f29484",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_b4f29484.mp4",
+     "gif": "clips/c_b4f29484.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:51035bb7e360c42afafb0773b5cb59cd80906d50189517be2180f056660edb28",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_9b7f9202",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_9b7f9202.mp4",
+     "gif": "clips/c_9b7f9202.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:51035bb7e360c42afafb0773b5cb59cd80906d50189517be2180f056660edb28",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_5655c75f",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_5655c75f.mp4",
+     "gif": "clips/c_5655c75f.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:51035bb7e360c42afafb0773b5cb59cd80906d50189517be2180f056660edb28",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_4e29f6e2",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_4e29f6e2.mp4",
+     "gif": "clips/c_4e29f6e2.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:51035bb7e360c42afafb0773b5cb59cd80906d50189517be2180f056660edb28",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "steps",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "steps-20260825_1030-0720",
+   "dataset": "steps",
+   "recording": "atrium_20260825_103001",
+   "start_frame": 720,
+   "start_time_s": 288.0,
+   "num_pedestrians": 18,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -3.07110912601153,
+    -0.7584172487258911,
+    14.694385061661402,
+    12.565703392028809
+   ],
+   "init_hash": "sha256:f6e360217bb063c3a1846b234c0cef25645dc94b7cc0488c64bba3697ee3597d",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_a166db02",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_a166db02.mp4",
+     "gif": "clips/c_a166db02.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:f6e360217bb063c3a1846b234c0cef25645dc94b7cc0488c64bba3697ee3597d",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_af0931ba",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_af0931ba.mp4",
+     "gif": "clips/c_af0931ba.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:f6e360217bb063c3a1846b234c0cef25645dc94b7cc0488c64bba3697ee3597d",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_a552ead8",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_a552ead8.mp4",
+     "gif": "clips/c_a552ead8.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:f6e360217bb063c3a1846b234c0cef25645dc94b7cc0488c64bba3697ee3597d",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_3c5bb40a",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_3c5bb40a.mp4",
+     "gif": "clips/c_3c5bb40a.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:f6e360217bb063c3a1846b234c0cef25645dc94b7cc0488c64bba3697ee3597d",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_dfb2963f",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_dfb2963f.mp4",
+     "gif": "clips/c_dfb2963f.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:f6e360217bb063c3a1846b234c0cef25645dc94b7cc0488c64bba3697ee3597d",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "steps",
+   "attention_check": false
+  },
+  {
+   "scenario_id": "steps-20260826_1545-0840",
+   "dataset": "steps",
+   "recording": "atrium_20260826_154501",
+   "start_frame": 840,
+   "start_time_s": 336.0,
+   "num_pedestrians": 9,
+   "horizon_s": 10.0,
+   "sim_dt": 0.4,
+   "goal_rule": "last recorded position of each track (oracle; given to SFM, ORCA and STREAM-goal)",
+   "bounds_m": [
+    -7.89070987701416,
+    -2.914196193218231,
+    16.960331916809082,
+    15.7240851521492
+   ],
+   "init_hash": "sha256:89d9f6a6930a2a5f584acec9d01de62f23b3f64677d5cb275cb020a7d1dbfe37",
+   "counterfactual": null,
+   "clips": [
+    {
+     "clip_id": "c_c5a6508b",
+     "model": "ground_truth",
+     "seed": 0,
+     "mp4": "clips/c_c5a6508b.mp4",
+     "gif": "clips/c_c5a6508b.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:89d9f6a6930a2a5f584acec9d01de62f23b3f64677d5cb275cb020a7d1dbfe37",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_b1c45451",
+     "model": "sfm",
+     "seed": 0,
+     "mp4": "clips/c_b1c45451.mp4",
+     "gif": "clips/c_b1c45451.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:89d9f6a6930a2a5f584acec9d01de62f23b3f64677d5cb275cb020a7d1dbfe37",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_df0b3983",
+     "model": "orca",
+     "seed": 0,
+     "mp4": "clips/c_df0b3983.mp4",
+     "gif": "clips/c_df0b3983.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:89d9f6a6930a2a5f584acec9d01de62f23b3f64677d5cb275cb020a7d1dbfe37",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_4af54484",
+     "model": "socialvae",
+     "seed": 0,
+     "mp4": "clips/c_4af54484.mp4",
+     "gif": "clips/c_4af54484.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:89d9f6a6930a2a5f584acec9d01de62f23b3f64677d5cb275cb020a7d1dbfe37",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    },
+    {
+     "clip_id": "c_bb8863ac",
+     "model": "stars_stream_goal",
+     "seed": 0,
+     "mp4": "clips/c_bb8863ac.mp4",
+     "gif": "clips/c_bb8863ac.gif",
+     "duration_s": 10.0,
+     "fps": 12,
+     "init_hash": "sha256:89d9f6a6930a2a5f584acec9d01de62f23b3f64677d5cb275cb020a7d1dbfe37",
+     "render_config_hash": "sha256:1617043f511cfdde5787165beff0ca1416f247333a5c6e7528ff07412654d370"
+    }
+   ],
+   "source_set": "steps",
+   "attention_check": false
+  }
+ ],
+ "notes": {
+  "models": {
+   "ground_truth": "Replay (real recording)",
+   "sfm": "SFM, oracle goal (calibrated)",
+   "orca": "ORCA, oracle goal (calibrated)",
+   "socialvae": "SocialVAE rolled out (@4)",
+   "stars_stream_goal": "STREAM goal-conditioned (model seed 1)",
+   "attention_cv": "attention check: degraded constant-velocity clip"
+  },
+  "attention_check_scenarios": [
+   "hotel-0467-ac",
+   "univ-s003-0028-ac",
+   "zara2-0548-ac"
+  ]
+ }
+}

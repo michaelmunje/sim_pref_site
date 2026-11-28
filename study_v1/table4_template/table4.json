@@ -1,0 +1,17 @@
+{
+ "media": {
+  "scenarios_ethucy": 18,
+  "scenarios_steps": 8,
+  "clips_ethucy": 90,
+  "clips_steps": 40,
+  "clip_duration_s": [
+   10.0
+  ],
+  "attention_scenarios": 3,
+  "attention_clips": 6
+ },
+ "participants": null,
+ "judgments": null,
+ "attention": {},
+ "excluded_participants": 0
+}

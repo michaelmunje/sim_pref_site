@@ -31,8 +31,11 @@ KNOWN_MODELS = {
     "goal_straight",
     "sfm",
     "orca",
+    "socialvae",
+    "stars_stream_goal",
+    "attention_cv",       # degraded attention-check clips
 }
-BASELINES = ("cv", "goal_straight", "sfm", "orca")
+BASELINES = ("cv", "goal_straight", "sfm", "orca", "socialvae")
 GROUND_TRUTH = "ground_truth"
 DURATION_TOL_S = 0.05
 
